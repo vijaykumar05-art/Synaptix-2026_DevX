@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ranking Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+
+<h1 class="text-3xl font-bold text-center mb-8">Candidate Rankings</h1>
+
+<div class="max-w-3xl mx-auto space-y-6">
+
+{% for r in results %}
+
+<div class="bg-white p-6 rounded-2xl shadow-lg">
+    <div class="flex justify-between items-center">
+        <h2 class="text-xl font-bold">{{ r.name }}</h2>
+        <span class="text-lg font-semibold text-indigo-600">{{ r.score }}%</span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-gray-200 rounded-full h-3 mt-3">
+        <div class="bg-indigo-600 h-3 rounded-full"
+             style="width: {{ r.score }}%"></div>
+    </div>
+
+    <div class="mt-4 text-gray-600 text-sm">
+        {{ r.explanation|safe }}
+    </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
